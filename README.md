@@ -1,5 +1,7 @@
 # Criador de Voz com IA
 
+![Criador de Voz com IA](assets/banner.svg)
+
 Estúdio de síntese de fala a partir de amostras curtas, com consentimento e uso responsável.
 
 > **Status:** estrutura inicial e desenho do projeto em desenvolvimento. Este repositório ainda não deve ser tratado como ferramenta pronta para produção.
