@@ -2,6 +2,8 @@
 
 ![Criador de Voz com IA](assets/banner.svg)
 
+<p align="center"><img src="assets/logo.svg" alt="Logotipo Criador de Voz com IA" width="120"></p>
+
 Estúdio de síntese de fala a partir de texto, com consentimento e uso responsável.
 
 > **Status:** MVP funcional testado em 2026-12-17. O núcleo (plano de fala,
