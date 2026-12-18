@@ -1,8 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3c72"/><stop offset="1" stop-color="#2a5298"/></linearGradient></defs>
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+</defs>
 <rect width="1200" height="320" fill="url(#g)"/>
-<circle cx="1050" cy="60" r="140" fill="#ffffff" opacity="0.08"/><circle cx="1120" cy="280" r="90" fill="#ffffff" opacity="0.06"/>
-<text x="70" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700" fill="#ffffff">Criador de Voz com IA</text>
-<text x="72" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#dbeafe">ALLISON GRATIVOL · projeto educacional em desenvolvimento</text>
-<rect x="72" y="235" width="180" height="6" rx="3" fill="#38bdf8"/>
+<circle cx="1060" cy="40" r="150" fill="#ffffff" opacity="0.07"/>
+<circle cx="1130" cy="290" r="95" fill="#ffffff" opacity="0.05"/>
+<!-- ondas sonoras saindo de um ponto -->
+<g fill="none" stroke="#c4b5fd" stroke-width="10" stroke-linecap="round">
+<path d="M 905 120 A 55 55 0 0 1 905 200" opacity="0.95"/>
+<path d="M 950 95 A 95 95 0 0 1 950 225" opacity="0.7"/>
+<path d="M 995 70 A 135 135 0 0 1 995 250" opacity="0.45"/>
+</g>
+<circle cx="862" cy="160" r="17" fill="#ede9fe"/>
+<text x="70" y="118" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="700" fill="#ffffff">Criador de Voz com IA</text>
+<text x="72" y="168" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#ddd6fe">Texto vira SSML, plano de fala e áudio WAV de verdade</text>
+<text x="72" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#dbeafe">ALLISON GRATIVOL · Python · sem dependências</text>
+<g>
+<rect x="72" y="232" width="215" height="40" rx="20" fill="#7c3aed"/>
+<text x="179" y="259" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" fill="#ffffff">MVP FUNCIONAL</text>
+</g>
 </svg>

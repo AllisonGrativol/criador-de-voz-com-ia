@@ -2,55 +2,111 @@
 
 ![Criador de Voz com IA](assets/banner.svg)
 
-Estúdio de síntese de fala a partir de amostras curtas, com consentimento e uso responsável.
+Estúdio de síntese de fala a partir de texto, com consentimento e uso responsável.
 
-> **Status:** estrutura inicial e desenho do projeto em desenvolvimento. Este repositório ainda não deve ser tratado como ferramenta pronta para produção.
+> **Status:** MVP funcional testado em 2026-12-17. O núcleo (plano de fala,
+> geração de SSML e síntese de WAV com motor gratuito do sistema) funciona
+> só com a biblioteca padrão do Python. Não clona a voz de ninguém — veja os
+> limites honestos abaixo.
 
-## Objetivo
+## O que funciona hoje
 
-Construir uma solução pequena, testável e documentada, evoluindo por entregas verificáveis em vez de promessas genéricas.
+- **Plano de fala**: divide o texto em frases, calcula pausas (vírgula,
+  ponto, interrogação...), detecta ênfases marcadas com `**trecho**` e
+  estima a duração da fala.
+- **SSML válido**: gera o XML padrão de síntese de fala com `prosody`
+  (velocidade e tom), `break` (pausas) e `emphasis` (ênfase).
+- **Síntese de verdade**: detecta um motor gratuito instalado no sistema —
+  `espeak-ng`, `espeak` ou `ffmpeg` com filtro flite — e gera um WAV real,
+  com controle de voz, velocidade (`--velocidade`) e tom (`--tom`).
+- **Sem motor, sem fingimento**: se nenhum motor existir, gera o SSML + plano
+  de fala e explica como instalar um motor gratuito. Nunca gera um tom
+  fingindo ser voz.
 
-## Escopo planejado
+## Instalação
 
-- Preparo de amostras consentidas, síntese, controle de prosódia e exportação.
-- Interface simples, mensagens de erro claras e configuração por arquivo de exemplo.
-- Testes automatizados para o comportamento principal.
-- Documentação de instalação, uso, limites e decisões técnicas.
+Python 3.11+, sem `pip` e sem dependências. Para sintetizar áudio, instale um
+motor gratuito (um deles basta):
 
-## Stack planejada
+```bash
+git clone https://github.com/AllisonGrativol/criador-de-voz-com-ia.git
+cd criador-de-voz-com-ia
+sudo apt install espeak-ng   # recomendado: tem voz em português (pt-br)
+# alternativa: ffmpeg com filtro flite (vozes em inglês)
+python3 src/main.py motores  # mostra o motor detectado
+```
 
-- Python 3.11+
-- Git e GitHub para versionamento e revisão
+## Uso (exemplos reais, executados em 2026-12-17)
+
+Neste computador o motor detectado foi o `ffmpeg-flite`, e o áudio foi
+gerado de verdade (WAV de 3,77 s, 120558 bytes):
+
+```bash
+$ python3 src/main.py motores
+Motor detectado: ffmpeg-flite (/usr/bin/ffmpeg)
+Vozes: kal, kal16, awb, rms, slt | padrão: kal
+
+$ python3 src/main.py sintetizar "Hello, this is a test. **Welcome** to my voice project!" --saida voz.wav --voz slt
+Frases: 2 | Palavras: 10 | Duração estimada: 5.55s
+  1. Hello, this is a test.  (pausa depois: 600ms)
+  2. Welcome to my voice project!  (pausa depois: 700ms | ênfase: Welcome)
+SSML salvo em: voz.ssml
+Plano de fala salvo em: voz.plano.json
+Áudio gerado: voz.wav (120558 bytes, motor ffmpeg-flite, voz slt)
+```
+
+Só o plano e o SSML, sem áudio:
+
+```bash
+python3 src/main.py plano "Olá, mundo! Isso é um **teste** de voz."
+python3 src/main.py sintetizar --arquivo texto.txt --saida leitura.wav --voz pt-br --velocidade 1.1 --tom -2
+```
+
+## Limites honestos
+
+- **Não clona voz e não treina modelo.** Apesar do nome do projeto, este MVP
+  usa motores clássicos e gratuitos de texto-para-fala já instalados no
+  sistema. Clonagem de voz a partir de amostras é uma ideia futura e só
+  faria sentido com consentimento explícito da pessoa dona da voz.
+- **Qualidade depende do motor**: as vozes do flite são em inglês (português
+  sai com sotaque forte); para português de verdade, instale o `espeak-ng`
+  e use `--voz pt-br`. Nenhum dos dois soa como voz humana natural.
+- Sem motor instalado, **não há áudio** — só SSML + plano de fala e as
+  instruções de instalação.
+- Velocidade de 0.5 a 2.0 e tom de -12 a +12 semitons, aplicados conforme o
+  suporte de cada motor.
+
+## Testes
+
+```bash
+python3 -m unittest discover -s tests -v
+# 11 testes, todos passando (sem depender de motor: detecção e síntese mockadas)
+```
 
 ## Estrutura
 
 ```text
 .
-├── docs/
-│   └── architecture.md
+├── assets/banner.svg
+├── docs/architecture.md
 ├── src/
-├── tests/
+│   ├── main.py  # CLI (sintetizar / plano / motores)
+│   └── voz.py   # núcleo: plano de fala, SSML, detecção e uso do motor
+├── tests/test_voz.py
 ├── .gitignore
 ├── LICENSE
+├── PROMPT-MUSE.md
 └── README.md
-```
-
-## Instalação e uso
-
-A instalação executável será publicada junto do primeiro MVP. Até lá, use `docs/architecture.md` como referência do desenho e acompanhe o roadmap abaixo.
-
-```bash
-git clone https://github.com/AllisonGrativol/criador-de-voz-com-ia.git
-cd criador-de-voz-com-ia
 ```
 
 ## Roadmap
 
-- [ ] Definir o menor caso de uso funcional
-- [ ] Implementar o núcleo com testes
-- [ ] Adicionar exemplo reproduzível de uso
-- [ ] Revisar segurança, privacidade e limites
-- [ ] Publicar a primeira versão utilizável
+- [x] Definir o menor caso de uso funcional
+- [x] Implementar o núcleo com testes
+- [x] Adicionar exemplo reproduzível de uso
+- [x] Revisar segurança, privacidade e limites
+- [ ] Suporte a mais motores locais gratuitos
+- [ ] Estudar síntese neural local (só com vozes próprias ou consentidas)
 
 ## PROMPT PARA COLOCAR NO MUSE
 
